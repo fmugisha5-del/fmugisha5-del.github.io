@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FERVENT — Luxury African Menswear · Made in Rwanda</title>
+<meta name="description" content="Fervent makes precision-built menswear in Gisozi, Kigali. Made to order, delivered in a day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#D5D1C9;
+    --paper-2:#CFCDC8;
+    --card:#DEDBD4;
+    --ink:#101010;
+    --ink-2:#26251F;
+    --mute:#615E56;
+    --line:#BAB6AC;
+    --oxblood:#6B1F2A;
+    --pad:56px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  :focus-visible{outline:2px solid var(--oxblood);outline-offset:3px;}
+
+  .display{
+    font-family:'Archivo','Helvetica Neue',Arial,sans-serif;
+    font-weight:800;
+    font-stretch:112%;
+    text-transform:uppercase;
+    letter-spacing:-.015em;
+    line-height:.9;
+  }
+  .eyebrow{
+    font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--mute);font-weight:600;
+  }
+  .rule{display:block;width:34px;height:1.5px;background:var(--ink);}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 30px;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;font-weight:600;cursor:pointer;
+    border:1px solid var(--ink);transition:background .25s,color .25s;
+  }
+  .btn-solid{background:var(--ink);color:#fff;}
+  .btn-solid:hover{background:var(--oxblood);border-color:var(--oxblood);}
+  .btn-ghost{background:transparent;border-color:transparent;border-bottom:1px solid var(--ink);padding:8px 0;}
+  .btn-ghost:hover{color:var(--oxblood);border-bottom-color:var(--oxblood);}
+
+  /* ---------- UTILITY BAR ---------- */
+  .utility{background:var(--ink);color:#EDEBE6;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;}
+  .utility .inner{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:11px var(--pad);gap:20px;
+  }
+  .utility .right{display:flex;gap:26px;flex:none;}
+  /* seamless ticker: two identical runs, shifted by exactly one run width */
+  .ticker{flex:1;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);}
+  .ticker-track{display:flex;width:max-content;animation:ticker 34s linear infinite;}
+  .ticker-run{display:flex;flex:none;}
+  .ticker-run span{padding-right:44px;white-space:nowrap;}
+  .ticker-run span::after{content:'·';color:var(--oxblood);margin-left:44px;}
+  .utility:hover .ticker-track{animation-play-state:paused;}
+  @keyframes ticker{to{transform:translateX(-50%);}}
+  .utility a:hover{color:#fff;}
+  .utility .dot{color:var(--oxblood);}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(213,209,201,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .inner{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    padding:18px var(--pad);
+  }
+  .nav-links{display:flex;gap:30px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;}
+  .nav-links a:hover{color:var(--oxblood);}
+  .brandlock{justify-self:center;}
+  /* ---- LOCKUP: the mark IS the F. Never set "FERVENT" in plain type. ----
+     Measured off the master artwork: mark height = 3.60x cap height, mark width
+     = 0.941x its height, word starts 0.396x the mark height in from its left
+     edge, and the point drops 0.154x cap height below the baseline. */
+  .wordmark{
+    display:inline-flex;align-items:baseline;
+    font-family:'Archivo','Helvetica Neue',Arial,sans-serif;
+    font-weight:800;font-stretch:100%;
+    text-transform:uppercase;letter-spacing:.02em;line-height:1;
+    font-size:16px;
+  }
+  .wordmark .mark-f{
+    height:2.41em;width:auto;flex:none;
+    margin-right:-1.37em;transform:translateY(.137em);
+  }
+  .wordmark .letters{padding-right:.05em;}
+  .nav-actions{display:flex;gap:24px;align-items:center;justify-self:end;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;}
+  .nav-actions .pill{border:1px solid var(--ink);padding:9px 18px;transition:.25s;}
+  .nav-actions .pill:hover{background:var(--ink);color:#fff;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:52px var(--pad) 0;}
+  .hero-tag{
+    font-size:11.5px;line-height:2;letter-spacing:.24em;text-transform:uppercase;font-weight:600;
+  }
+  .hero-tag .rule{margin-top:14px;}
+  .hero-stage{
+    position:relative;display:flex;justify-content:center;align-items:flex-end;
+    min-height:min(64vh,560px);margin-top:-18px;
+  }
+  .hero-word{
+    position:absolute;left:0;right:0;bottom:9%;
+    display:flex;justify-content:center;
+    z-index:1;user-select:none;pointer-events:none;
+  }
+  .hero-word .wordmark{font-size:clamp(46px,11.4vw,164px);letter-spacing:.02em;}
+  .hero-figure{
+    position:relative;z-index:2;
+    height:min(66vh,600px);
+    transform:translateX(9%);
+    filter:drop-shadow(0 40px 50px rgba(30,28,24,.18));
+  }
+  .hero-figure img{height:100%;width:auto;}
+  .hero-foot{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    padding:30px 0 64px;gap:26px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-cta{display:flex;gap:26px;align-items:center;}
+  .hero-meta{text-align:right;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;line-height:2;}
+  .hero-meta .rule{margin-left:auto;margin-top:8px;}
+
+  /* ---------- OCCASIONS (black band) ---------- */
+  .band{background:var(--ink);color:#F2F0EB;padding:70px var(--pad);}
+  .band-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap;}
+  .band-head .eyebrow{color:#8C887F;}
+  .band-head h2{font-size:clamp(19px,2vw,25px);font-weight:500;line-height:1.4;max-width:560px;margin-top:12px;letter-spacing:-.01em;}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;}
+  .cat{display:flex;gap:22px;align-items:center;}
+  .cat-img{
+    width:132px;height:158px;flex-shrink:0;overflow:hidden;
+    background:linear-gradient(170deg,#23221E,#151512);
+    display:flex;align-items:flex-start;justify-content:center;
+  }
+  .cat-img img{height:118%;width:auto;max-width:none;transform:translateY(2%);transition:transform .5s ease;}
+  .cat:hover .cat-img img{transform:translateY(2%) scale(1.05);}
+  .cat h3{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px;font-weight:600;}
+  .cat p{font-size:12.5px;color:#9C988F;line-height:1.6;margin-bottom:14px;}
+  .cat .more{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border-bottom:1px solid #4A4842;padding-bottom:3px;}
+  .cat:hover .more{border-bottom-color:#fff;}
+  .also{
+    margin-top:48px;padding-top:26px;border-top:1px solid #2C2B26;
+    display:flex;gap:38px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8C887F;
+  }
+  .also strong{color:#F2F0EB;font-weight:600;}
+
+  /* ---------- SEASON SPLIT ---------- */
+  .season{
+    background:var(--paper-2);
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    min-height:600px;overflow:hidden;
+  }
+  .season-copy{padding:80px var(--pad);}
+  .season-copy h2{font-size:clamp(40px,6vw,86px);margin:16px 0 22px;}
+  .season-copy p{font-size:15px;line-height:1.75;color:#413F39;max-width:400px;margin-bottom:34px;}
+  .season-figure{
+    position:relative;align-self:stretch;min-height:600px;
+    display:flex;align-items:flex-end;justify-content:center;
+    background:radial-gradient(120% 90% at 50% 100%,#C4C2BD 0%,#CFCDC8 62%);
+  }
+  .season-figure img{height:clamp(420px,44vw,600px);width:auto;}
+  .season-stamp{
+    position:absolute;top:46px;right:var(--pad);
+    writing-mode:vertical-rl;
+    font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute);
+  }
+
+  /* ---------- SERVICE STRIP ---------- */
+  .service{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:var(--card);border-bottom:1px solid var(--line);
+  }
+  .svc{padding:34px 30px;display:flex;gap:16px;align-items:flex-start;border-left:1px solid var(--line);}
+  .svc:first-child{border-left:none;}
+  .svc svg{width:22px;height:22px;flex-shrink:0;margin-top:2px;stroke:var(--ink);fill:none;stroke-width:1.3;}
+  .svc h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px;}
+  .svc p{font-size:12px;color:var(--mute);line-height:1.55;}
+
+  /* ---------- COLLECTION ---------- */
+  .collection{padding:96px var(--pad);}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:46px;flex-wrap:wrap;}
+  .sec-head h2{font-size:clamp(26px,3.4vw,42px);}
+  .sec-head .link{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:3px;}
+  .sec-head .link:hover{color:var(--oxblood);border-bottom-color:var(--oxblood);}
+  /* auto-scrolling product rail */
+  .look-rail{overflow:hidden;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);}
+  .look-track{display:flex;width:max-content;animation:rail 46s linear infinite;}
+  .look-run{display:flex;gap:24px;padding-right:24px;flex:none;}
+  .look-rail:hover .look-track,.look-rail:focus-within .look-track{animation-play-state:paused;}
+  @keyframes rail{to{transform:translateX(-50%);}}
+  .look{position:relative;width:308px;flex:none;}
+  .look-img{
+    position:relative;height:clamp(300px,29vw,440px);background:var(--card);
+    display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+    border:1px solid transparent;transition:border-color .3s,background .3s;
+  }
+  .look-img img{height:94%;width:auto;max-width:none;transition:transform .55s cubic-bezier(.2,.7,.3,1);}
+  .look:hover .look-img{background:#E6E3DB;border-color:var(--line);}
+  .look:hover .look-img img{transform:translateY(-2.5%) scale(1.035);}
+  .look .swatches{position:absolute;left:16px;bottom:16px;display:flex;gap:6px;}
+  .look .swatches i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block;}
+  .look .save{
+    position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.86);display:flex;align-items:center;justify-content:center;
+    border:none;cursor:pointer;transition:.25s;
+  }
+  .look .save svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:1.4;}
+  .look .save:hover{background:var(--ink);}
+  .look .save:hover svg{stroke:#fff;}
+  .look-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;gap:10px;}
+  .look-meta h3{font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;}
+  .look-meta .fit{font-size:11px;color:var(--mute);letter-spacing:.06em;}
+  .look p{font-size:12px;color:var(--mute);margin-top:5px;}
+
+  /* ---------- CRAFT / ABOUT ---------- */
+  .about{position:relative;padding:104px var(--pad);border-top:1px solid var(--line);overflow:hidden;}
+  .about-mark{
+    position:absolute;right:-6%;bottom:-8%;
+    width:min(34%,420px);color:var(--ink);opacity:.038;pointer-events:none;
+  }
+  .about-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:76px;align-items:start;}
+  .about h2{font-size:clamp(30px,3.8vw,50px);margin:14px 0 26px;}
+  .about-lede{font-size:17.5px;line-height:1.65;font-weight:500;max-width:420px;}
+  .about-detail{margin-top:34px;border-top:1px solid var(--line);}
+  .about-detail img{width:100%;height:clamp(300px,26vw,380px);object-fit:cover;object-position:center 28%;margin-top:26px;}
+  .about-detail .cap{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:12px;}
+  .block{padding:26px 0;border-top:1px solid var(--line);}
+  .block:first-child{border-top:none;padding-top:0;}
+  .block h4{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;}
+  .block p{font-size:14.5px;line-height:1.8;color:#33312C;}
+
+  /* ---------- DIFFERENTIATORS ---------- */
+  .diff{padding:0 var(--pad) 104px;}
+  .diff-head{max-width:620px;margin-bottom:46px;}
+  .diff-head h2{font-size:clamp(26px,3.4vw,42px);margin-top:12px;}
+  .diff-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);}
+  .diff-card{padding:34px 32px 40px;border-left:1px solid var(--line);}
+  .diff-card:first-child{border-left:none;padding-left:0;}
+  .diff-card .against{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);font-weight:600;margin-bottom:20px;}
+  .diff-card h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+  .diff-card p{font-size:13.5px;line-height:1.7;color:var(--mute);}
+
+
+  /* ---------- ORDER BUILDER (signature module) ---------- */
+  .order{padding:100px var(--pad);border-top:1px solid var(--line);}
+  .order-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:start;}
+  .order h2{font-size:clamp(28px,3.6vw,46px);margin:14px 0 18px;}
+  .order .intro{font-size:14.5px;line-height:1.75;color:#3A382F;max-width:400px;margin-bottom:38px;}
+  .step{padding:22px 0;border-top:1px solid var(--line);}
+  .step:last-of-type{border-bottom:1px solid var(--line);}
+  .step-label{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;}
+  .step-label .n{font-size:10px;letter-spacing:.2em;color:var(--mute);font-weight:600;}
+  .step-label h3{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font:inherit;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;
+    padding:11px 16px;border:1px solid var(--line);background:transparent;color:var(--ink);
+    cursor:pointer;transition:background .2s,color .2s,border-color .2s;
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  .chip:hover{border-color:var(--ink);}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#F2F0EB;border-color:var(--ink);}
+  .chip .dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.22);flex:none;}
+  .chip[aria-pressed="true"] .dot{border-color:rgba(255,255,255,.4);}
+
+  .slip{position:sticky;top:110px;background:var(--ink);color:#F2F0EB;padding:34px 32px 30px;}
+  .slip .eyebrow{color:#8C887F;margin-bottom:22px;}
+  .slip dl{margin-bottom:26px;}
+  .slip .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #2C2B26;font-size:12.5px;}
+  .slip .row dt{letter-spacing:.16em;text-transform:uppercase;color:#8C887F;font-size:10.5px;}
+  .slip .row dd{text-align:right;letter-spacing:.06em;text-transform:uppercase;font-weight:600;}
+  .slip .row dd.empty{color:#5E5B55;font-weight:400;text-transform:none;letter-spacing:0;font-style:italic;}
+  .slip .msg{
+    background:#1A1A17;border-left:2px solid var(--oxblood);padding:16px 18px;margin-bottom:24px;
+    font-size:13px;line-height:1.7;color:#C9C6BE;min-height:96px;
+  }
+  .slip .send{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    background:#fff;color:var(--ink);border:1px solid #fff;
+    padding:16px 20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+    cursor:pointer;transition:.25s;font-family:inherit;
+  }
+  .slip .send:hover{background:var(--oxblood);border-color:var(--oxblood);color:#fff;}
+  .slip .send[disabled]{opacity:.32;cursor:not-allowed;}
+  .slip .send svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;}
+  .slip .fine{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6E6B64;margin-top:14px;text-align:center;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink);color:#F2F0EB;padding:110px var(--pad);text-align:center;}
+  .contact .eyebrow{color:#8C887F;}
+  .contact h2{font-size:clamp(38px,7vw,102px);margin:20px 0 22px;}
+  .contact p{font-size:14.5px;color:#A5A199;max-width:440px;margin:0 auto 38px;line-height:1.75;}
+  .contact-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .contact .btn-solid{background:#fff;color:var(--ink);border-color:#fff;}
+  .contact .btn-solid:hover{background:var(--oxblood);border-color:var(--oxblood);color:#fff;}
+  .contact .btn-line{border:1px solid #4A4842;color:#F2F0EB;}
+  .contact .btn-line:hover{border-color:#fff;background:#fff;color:var(--ink);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:64px var(--pad) 34px;}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid var(--line);}
+  .foot-brand{margin-bottom:20px;}
+  .foot-brand .wordmark{font-size:15px;}
+  .foot-grid p{font-size:13px;color:var(--mute);line-height:1.75;max-width:280px;}
+  .foot-col h5{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px;color:var(--mute);}
+  .foot-col a,.foot-col span{display:block;font-size:13.5px;margin-bottom:11px;}
+  .foot-col a:hover{color:var(--oxblood);}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:24px;font-size:10.5px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase;gap:16px;flex-wrap:wrap;}
+
+  /* ---------- MOTION ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media (max-width:760px){
+    .look{width:250px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .look-rail{overflow-x:auto;}
+    .reveal{opacity:1;transform:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1100px){
+    :root{--pad:32px;}
+    .cat-grid{grid-template-columns:1fr;gap:26px;}
+    .about-grid{grid-template-columns:1fr;gap:44px;}
+    .order-grid{grid-template-columns:1fr;gap:44px;}
+    .slip{position:static;}
+    .season{grid-template-columns:1fr;}
+    .season-figure{min-height:460px;}
+    .season-stamp{display:none;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:760px){
+    :root{--pad:20px;}
+    .nav .inner{grid-template-columns:auto auto;}
+    .nav-links{display:none;}
+    .nav-actions .search{display:none;}
+    .brandlock{justify-self:start;}
+    .utility .right a:first-child{display:none;}
+    .hero-word{position:static;justify-content:center;margin-bottom:-4px;}
+    .hero-word .wordmark{font-size:15.5vw;}
+    .utility{font-size:9px;letter-spacing:.1em;}
+    .utility .inner{padding:9px var(--pad);}
+    .utility .promo{max-width:46%;}
+    .utility .right{gap:14px;}
+    .hero-stage{flex-direction:column;align-items:center;margin-top:0;}
+    .hero-figure{height:auto;max-height:56vh;transform:none;}
+    .hero-figure img{height:auto;max-height:56vh;}
+    .service{grid-template-columns:1fr 1fr;}
+    .svc:nth-child(3){border-left:none;}
+    .svc{border-top:1px solid var(--line);}
+    .diff-grid{grid-template-columns:1fr;}
+    .diff-card{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-right:0;}
+    .diff-card:first-child{border-top:none;}
+    .about-mark{display:none;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable logo mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 353 375">
+    <path d="M1 0 L292 4 A63 63 0 0 1 288 130 L102 129 L199 241 L129 242 L129 374 L0 170 L0 156 A30 30 0 0 1 29 129 L97 129 Z"/>
+  </symbol>
+</svg>
+
+<!-- ============ UTILITY ============ -->
+<div class="utility">
+  <div class="inner">
+    <div class="ticker">
+      <div class="ticker-track" id="ticker">
+        <div class="ticker-run">
+          <span>Made to order in Gisozi, Kigali</span>
+          <span>Ready in one working day</span>
+          <span>Sizes S–3XL</span>
+          <span>Ten original designs</span>
+          <span>Cut, stitched and finished in Rwanda</span>
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <a href="#collection">Size guide S–3XL</a>
+      <a href="https://instagram.com/fervent_collection" target="_blank" rel="noopener">@fervent_collection</a>
+      <a href="#order">Order on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="inner">
+    <div class="nav-links">
+      <a href="#collection">Collection</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#craft">Craft</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#" class="brandlock" aria-label="Fervent — home">
+      <span class="wordmark" aria-hidden="true">
+        <svg class="mark-f" viewBox="0 0 353 375"><use href="#mark"/></svg><span class="letters">ervent</span>
+      </span>
+    </a>
+    <div class="nav-actions">
+      <a href="#collection" class="search">Search</a>
+      <a href="#order" class="pill">Order now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-tag">
+    Precision built.<br>Worn with confidence.
+    <span class="rule"></span>
+  </div>
+
+  <div class="hero-stage">
+    <div class="hero-word" aria-hidden="true">
+      <span class="wordmark">
+        <svg class="mark-f" viewBox="0 0 353 375"><use href="#mark"/></svg><span class="letters">ervent</span>
+      </span>
+    </div>
+    <div class="hero-figure">
+      <img src="assets/hero.webp" alt="Model wearing the Basel pleated shirt and tailored trousers in charcoal">
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="hero-cta">
+      <a href="#collection" class="btn btn-solid">Shop the collection</a>
+      <a href="#about" class="btn btn-ghost">Our story</a>
+    </div>
+    <div class="hero-meta">
+      Launch collection<br>September 2025
+      <span class="rule"></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ OCCASIONS ============ -->
+<section class="band" id="occasions">
+  <div class="band-head reveal">
+    <div>
+      <div class="eyebrow">Where he wears Fervent</div>
+      <h2>Built for the moments that call for real precision — not fast fashion.</h2>
+    </div>
+    <a href="#collection" class="more" style="color:#F2F0EB;border-bottom:1px solid #4A4842;padding-bottom:3px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;">See all occasions →</a>
+  </div>
+
+  <div class="cat-grid">
+    <a class="cat reveal" href="#collection">
+      <div class="cat-img"><img src="assets/cat-01.webp" alt="Quilted panel shirt in charcoal"></div>
+      <div>
+        <h3>Corporate</h3>
+        <p>Meetings, pitches, and leadership presence across Kigali's business district.</p>
+        <span class="more">Shop corporate →</span>
+      </div>
+    </a>
+    <a class="cat reveal" href="#collection">
+      <div class="cat-img"><img src="assets/cat-02.webp" alt="Pleated front shirt in burgundy"></div>
+      <div>
+        <h3>Weddings</h3>
+        <p>The premium occasion — where a Fervent piece makes its first impression.</p>
+        <span class="more">Shop weddings →</span>
+      </div>
+    </a>
+    <a class="cat reveal" href="#collection">
+      <div class="cat-img"><img src="assets/cat-03.webp" alt="Diagonal pintuck set in burgundy"></div>
+      <div>
+        <h3>Casual luxury</h3>
+        <p>Weekend dressing that signals taste without trying for it.</p>
+        <span class="more">Shop casual →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="also">
+    <span><strong>Also worn for</strong></span>
+    <span>Church &amp; faith events</span>
+    <span>Summits &amp; networking</span>
+    <span>Regional travel</span>
+  </div>
+</section>
+
+<!-- ============ SEASON SPLIT ============ -->
+<section class="season">
+  <div class="season-copy reveal">
+    <div class="eyebrow">The opening line</div>
+    <h2 class="display">First<br>Collection</h2>
+    <p>Ten original designs, built from the ground up with a production team backed by hands-on garment manufacturing expertise. Cut, stitched, and finished in Gisozi.</p>
+    <a href="#collection" class="btn btn-solid">Explore the collection</a>
+  </div>
+  <div class="season-figure">
+    <span class="season-stamp">Look 02 — Turin, burgundy</span>
+    <img src="assets/editorial.webp" alt="Model wearing the Turin diagonal pintuck set in burgundy">
+  </div>
+</section>
+
+<!-- ============ SERVICE ============ -->
+<section class="service">
+  <div class="svc">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <div><h4>One-day turnaround</h4><p>Confirmed order to finished garment in a single working day.</p></div>
+  </div>
+  <div class="svc">
+    <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    <div><h4>Checked three times</h4><p>Inspected at cutting, at stitching, and again before packing.</p></div>
+  </div>
+  <div class="svc">
+    <svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 15L19 5M14.5 15L5 5"/></svg>
+    <div><h4>Made in Rwanda</h4><p>Designed and produced in Kigali, for how men here actually dress.</p></div>
+  </div>
+  <div class="svc">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16v11H9l-5 4z"/></svg>
+    <div><h4>Order on WhatsApp</h4><p>Measurements, fittings, and updates direct — no middleman.</p></div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="collection" id="collection">
+  <div class="sec-head reveal">
+    <h2 class="display">Best of Fervent</h2>
+    <a href="#order" class="link">View all 10 designs →</a>
+  </div>
+
+  <div class="look-rail">
+    <div class="look-track" id="lookTrack">
+      <div class="look-run">
+    <article class="look reveal">
+      <div class="look-img">
+        <button class="save" aria-label="Save Porto"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9a4 4 0 017-2.5A4 4 0 0119 11c0 4.5-7 9-7 9z"/></svg></button>
+        <img src="assets/look-01.webp" alt="Porto quilted panel shirt in charcoal with tailored trousers">
+        <div class="swatches"><i style="background:#3F4145"></i><i style="background:#6B1F2A"></i><i style="background:#111"></i></div>
+      </div>
+      <div class="look-meta"><h3>Porto</h3><span class="fit">Regular fit</span></div>
+      <p>Quilted panel shirt set · 3 colourways · S–3XL</p>
+    </article>
+
+    <article class="look reveal">
+      <div class="look-img">
+        <button class="save" aria-label="Save Turin"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9a4 4 0 017-2.5A4 4 0 0119 11c0 4.5-7 9-7 9z"/></svg></button>
+        <img src="assets/look-02.webp" alt="Turin diagonal pintuck set in burgundy">
+        <div class="swatches"><i style="background:#6B1F2A"></i><i style="background:#3F4145"></i><i style="background:#1D2A26"></i><i style="background:#EDE9E0"></i><i style="background:#111"></i></div>
+      </div>
+      <div class="look-meta"><h3>Turin</h3><span class="fit">Slim fit</span></div>
+      <p>Diagonal pintuck set · 5 colourways · S–3XL</p>
+    </article>
+
+    <article class="look reveal">
+      <div class="look-img">
+        <button class="save" aria-label="Save Basel"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9a4 4 0 017-2.5A4 4 0 0119 11c0 4.5-7 9-7 9z"/></svg></button>
+        <img src="assets/look-03.webp" alt="Basel vertical pleat shirt in charcoal">
+        <div class="swatches"><i style="background:#3A3A3C"></i><i style="background:#111"></i><i style="background:#6B1F2A"></i><i style="background:#4A4438"></i></div>
+      </div>
+      <div class="look-meta"><h3>Basel</h3><span class="fit">Regular fit</span></div>
+      <p>Vertical pleat shirt set · 4 colourways · S–3XL</p>
+    </article>
+
+    <article class="look reveal">
+      <div class="look-img">
+        <button class="save" aria-label="Save Milan"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9a4 4 0 017-2.5A4 4 0 0119 11c0 4.5-7 9-7 9z"/></svg></button>
+        <img src="assets/look-04.webp" alt="Milan pleated front shirt in burgundy with black trousers">
+        <div class="swatches"><i style="background:#6B1F2A"></i><i style="background:#111"></i><i style="background:#3F4145"></i><i style="background:#1D2A26"></i></div>
+      </div>
+      <div class="look-meta"><h3>Milan</h3><span class="fit">Slim fit</span></div>
+      <p>Pleated front shirt · 4 colourways · S–3XL</p>
+    </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / CRAFT ============ -->
+<section class="about" id="about">
+  <svg class="about-mark" viewBox="0 0 353 375" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="eyebrow">Foundation</div>
+      <h2 class="display">Why Fervent<br>exists</h2>
+      <p class="about-lede">Fervent makes clothing for men who move between boardrooms and the street — considered tailoring through to everyday essentials, built with precision, without compromise.</p>
+      <div class="about-detail" id="craft">
+        <img src="assets/detail.webp" alt="Close detail of the quilted diamond panel on the Porto shirt">
+        <div class="cap">Detail — Braga quilted panel, hand-checked</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="block">
+        <h4>The conviction</h4>
+        <p>Every man deserves clothing built with real precision, not mass-produced compromise. That belief drives every decision here — from the cut of a collar to the choice of fabric. We don't design for trends; we design to dress every man well, in a way that lasts.</p>
+      </div>
+      <div class="block">
+        <h4>The journey so far</h4>
+        <p>Fervent started as an idea to close a real gap in menswear — precision-built pieces men could actually trust. Since then we've built a full brand identity, developed 10 original designs, opened our store, and secured a production team of 6 backed by hands-on garment manufacturing expertise. With our social presence live and two influencers plus a brand ambassador on board, we're heading into launch with the foundation already proven — not just promised.</p>
+      </div>
+      <div class="block">
+        <h4>The promise</h4>
+        <p>Quality is never negotiable. Every stitch, every cut, every piece is built to be worn with confidence — not just bought.</p>
+      </div>
+      <div class="block">
+        <h4>Vision — 2035</h4>
+        <p>Fervent grows from a single collection into a full menswear house: tailoring, essentials, and everything between.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFFERENTIATORS ============ -->
+<section class="diff">
+  <div class="diff-head reveal">
+    <div class="eyebrow">The gap we're filling</div>
+    <h2 class="display">Real precision,<br>built locally</h2>
+  </div>
+  <div class="diff-grid">
+    <div class="diff-card reveal">
+      <div class="against">Against local tailors</div>
+      <h3>Brand &amp; consistency</h3>
+      <p>A named house with consistent sizing, premium finishing, and the same experience every time you order.</p>
+    </div>
+    <div class="diff-card reveal">
+      <div class="against">Against international luxury</div>
+      <h3>Made for here</h3>
+      <p>Made in Africa for the African context — culturally resonant, at a price a working man can justify.</p>
+    </div>
+    <div class="diff-card reveal">
+      <div class="against">Against mass market</div>
+      <h3>Construction integrity</h3>
+      <p>Construction quality, exclusivity, and made-to-order integrity, instead of generic volume production.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER BUILDER ============ -->
+<section class="order" id="order">
+  <div class="order-grid">
+    <div class="reveal">
+      <div class="eyebrow">Start your order</div>
+      <h2 class="display">Three choices,<br>then send</h2>
+      <p class="intro">Every piece is cut to order. Pick what you want here and we'll open WhatsApp with the details already written — you only add your measurements.</p>
+
+      <div class="step">
+        <div class="step-label"><span class="n">01</span><h3>Choose a piece</h3></div>
+        <div class="chips" id="pieceChips"></div>
+      </div>
+      <div class="step">
+        <div class="step-label"><span class="n">02</span><h3>Choose a colourway</h3></div>
+        <div class="chips" id="colourChips"></div>
+      </div>
+      <div class="step">
+        <div class="step-label"><span class="n">03</span><h3>Choose a size</h3></div>
+        <div class="chips" id="sizeChips"></div>
+      </div>
+    </div>
+
+    <aside class="slip reveal">
+      <div class="eyebrow">Your order</div>
+      <dl>
+        <div class="row"><dt>Piece</dt><dd id="sPiece" class="empty">not chosen</dd></div>
+        <div class="row"><dt>Colourway</dt><dd id="sColour" class="empty">not chosen</dd></div>
+        <div class="row"><dt>Size</dt><dd id="sSize" class="empty">not chosen</dd></div>
+        <div class="row"><dt>Ready in</dt><dd>1 working day</dd></div>
+      </dl>
+      <div class="msg" id="sMsg">Pick a piece, a colourway and a size — your message writes itself here.</div>
+      <button class="send" id="sSend" disabled>
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v11H9l-5 4z"/></svg>
+        Send on WhatsApp
+      </button>
+      <div class="fine">Gisozi, Kigali · Sizes S–3XL</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="eyebrow">Get in touch</div>
+  <h2 class="display">Own your<br>precision</h2>
+  <p>Message us on WhatsApp or Instagram to place an order, check your measurements, or visit the store in Gisozi, Kigali.</p>
+  <div class="contact-cta">
+    <a href="#order" class="btn btn-solid">Order on WhatsApp</a>
+    <a href="https://instagram.com/fervent_collection" class="btn btn-line" target="_blank" rel="noopener">@fervent_collection</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">
+        <span class="wordmark" aria-label="Fervent">
+          <svg class="mark-f" viewBox="0 0 353 375" aria-hidden="true"><use href="#mark"/></svg><span class="letters">ervent</span>
+        </span>
+      </div>
+      <p>Luxury African menswear, built with precision. Made to order in Gisozi, Kigali, Rwanda.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Shop</h5>
+      <a href="#collection">The collection</a>
+      <a href="#occasions">By occasion</a>
+      <a href="#contact">Sizing &amp; fit</a>
+    </div>
+    <div class="foot-col">
+      <h5>House</h5>
+      <a href="#about">About Fervent</a>
+      <a href="#craft">Our craft</a>
+      <a href="#contact">Stockists</a>
+    </div>
+    <div class="foot-col">
+      <h5>Visit</h5>
+      <span>Gisozi, Kigali</span>
+      <span>Rwanda</span>
+      <a href="https://instagram.com/fervent_collection" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Fervent Collection</span>
+    <span>Made to order · Kigali</span>
+  </div>
+</footer>
+
+<script>
+  /* ---- seamless loops: clone each run once so translateX(-50%) lands exactly ---- */
+  ['ticker','lookTrack'].forEach(function(id){
+    var track = document.getElementById(id);
+    if (!track) return;
+    var run = track.firstElementChild;
+    var copy = run.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    copy.querySelectorAll('a,button').forEach(function(el){ el.tabIndex = -1; });
+    track.appendChild(copy);
+  });
+
+  /* ---- order builder ---- */
+  // Set this to the shop's number in international format, digits only
+  // (e.g. '250788123456'). Left blank, WhatsApp opens with the message
+  // written but lets the customer pick the contact.
+  const WA_NUMBER = '';
+
+  const PIECES = {
+    Porto: { desc: 'quilted panel shirt set', colours: [['Charcoal','#3F4145'],['Oxblood','#6B1F2A'],['Black','#111111']] },
+    Turin: { desc: 'diagonal pintuck set',   colours: [['Oxblood','#6B1F2A'],['Charcoal','#3F4145'],['Forest','#1D2A26'],['Bone','#EDE9E0'],['Black','#111111']] },
+    Basel: { desc: 'vertical pleat shirt set', colours: [['Graphite','#3A3A3C'],['Black','#111111'],['Oxblood','#6B1F2A'],['Olive','#4A4438']] },
+    Milan: { desc: 'pleated front shirt',    colours: [['Oxblood','#6B1F2A'],['Black','#111111'],['Charcoal','#3F4145'],['Forest','#1D2A26']] }
+  };
+  const SIZES = ['S','M','L','XL','2XL','3XL'];
+  const pick = { piece: null, colour: null, size: null };
+
+  const $ = (id) => document.getElementById(id);
+
+  function chip(label, swatch, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('aria-pressed', 'false');
+    if (swatch) {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      d.style.background = swatch;
+      b.appendChild(d);
+    }
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener('click', () => onClick(label, b));
+    return b;
+  }
+
+  function selectOnly(container, btn) {
+    container.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+  }
+
+  function renderColours() {
+    const box = $('colourChips');
+    box.innerHTML = '';
+    if (!pick.piece) {
+      box.innerHTML = '<span style="font-size:12.5px;color:var(--mute)">Choose a piece first.</span>';
+      return;
+    }
+    PIECES[pick.piece].colours.forEach(([name, hex]) => {
+      box.appendChild(chip(name, hex, (label, btn) => {
+        pick.colour = label;
+        selectOnly(box, btn);
+        update();
+      }));
+    });
+  }
+
+  function update() {
+    const set = (el, val) => {
+      el.textContent = val || 'not chosen';
+      el.classList.toggle('empty', !val);
+    };
+    set($('sPiece'), pick.piece);
+    set($('sColour'), pick.colour);
+    set($('sSize'), pick.size);
+
+    const done = pick.piece && pick.colour && pick.size;
+    const btn = $('sSend');
+    if (!done) {
+      $('sMsg').textContent = 'Pick a piece, a colourway and a size — your message writes itself here.';
+      btn.disabled = true;
+      return;
+    }
+    const text = 'Hello Fervent — I would like to order the ' + pick.piece + ' ' +
+      PIECES[pick.piece].desc + ' in ' + pick.colour + ', size ' + pick.size +
+      '. Could you confirm the price and take my measurements?';
+    $('sMsg').textContent = text;
+    btn.disabled = false;
+    btn.onclick = () => {
+      const base = WA_NUMBER ? 'https://wa.me/' + WA_NUMBER : 'https://wa.me/';
+      window.open(base + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    };
+  }
+
+  (function initOrder() {
+    const pbox = $('pieceChips');
+    Object.keys(PIECES).forEach(name => {
+      pbox.appendChild(chip(name, null, (label, btn) => {
+        pick.piece = label;
+        pick.colour = null;
+        selectOnly(pbox, btn);
+        renderColours();
+        update();
+      }));
+    });
+    const sbox = $('sizeChips');
+    SIZES.forEach(sz => {
+      sbox.appendChild(chip(sz, null, (label, btn) => {
+        pick.size = label;
+        selectOnly(sbox, btn);
+        update();
+      }));
+    });
+    renderColours();
+    update();
+  })();
+
+  const els = document.querySelectorAll('.reveal');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(e => e.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en, i) => {
+        if (en.isIntersecting) {
+          en.target.style.transitionDelay = (i * 70) + 'ms';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(e => io.observe(e));
+  }
+</script>
+</body>
+</html>
